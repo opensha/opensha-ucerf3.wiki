@@ -239,7 +239,7 @@ Associated sub seismogenic:
 
 These would be written to the file as:
 
-*5* *6* 5.0 5.5 6.0 6.5 7.0 7.5 *6* 0.5 0.1 1e-2 3e-5 1e-8 1e-11 *0* *6* 0.4 0.2 2e-2 3e-5 2e-8 1e-10 *6* 0.2 0.1 3e-2 7e-5 4e-8 6e-11
+*5* **6** 5.0 5.5 6.0 6.5 7.0 7.5 **6** 0.5 0.1 1e-2 3e-5 1e-8 1e-11 **0** **6** 0.4 0.2 2e-2 3e-5 2e-8 1e-10 **6** 0.2 0.1 3e-2 7e-5 4e-8 6e-11
 
 In this example, the number of arrays ((2 * the number of grid nodes) + 1), 4-bit integer, is in *italics*, each array's size (integer) in **bold**, and array data in plain text. The first array data is for the x values, then the node 1 unassociated, then the node 2 unassociated, and finally the node 2 associated.
 
