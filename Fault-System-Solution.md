@@ -3,7 +3,8 @@ UCERF3 (and potentially other forecast) data is stored in a zip file format, thi
 ## Zip File Contents
 
 The following files constitute a Fault System Solution. See File Formats below for descriptions and implementation details for each format.
-
+| File Name | File Format | Optional? | Description |
+| --- | --- | --- | --- |
 | fault_sections.xml | [XML](#fault-section-data-xml-file) | no | This XML file describes each sub section in the Fault System. These indexes will be referred to in the rup_sections.bin file when defining ruptures. |
 | grid_sources.xml | [XML](#grid-sources-xml-file) | yes | This XML file, if present, gives gridded seismicity MFDs at each node in the region that this solution covers. |
 | grid_sources_reg.xml | [XML](#grid-sources-xml-file) | yes | This XML file, if present, gives the region associated with gridded seismicity MFDs. Used in conjunction with grid_sources.bin and a more space efficient alternative to grid_sources.xml |
