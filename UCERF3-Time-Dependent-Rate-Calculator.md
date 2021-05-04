@@ -35,9 +35,9 @@ If you see any error messages that mention java heap space such as an "OutOfMemo
 The default output is in CSV format. A truncated example is shown below:
 
 | FSS Index | FSS Rate (1/yr) | U3_PREF_BLEND 5yr Prob | U3_PREF_BLEND Equiv Annual Rate (1/yr) | POISSON 5yr Prob | POISSON Equiv Annual Rate (1/yr) |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | 0 | 3.467132332031594E-5 | 1.793458612422435E-4 | 3.58723891268711E-5 | 1.7334159121162873E-4 | 3.4671323320325144E-5 |
 | 1 | 1.581459767253252E-5 | 8.183057338995742E-5 | 1.6366784338797184E-5 | 7.906986217631751E-5 | 1.581459767253246E-5 |
 | 2 | 1.1240237590986677E-5 | 5.818032401879599E-5 | 1.1636403311906143E-5 | 5.619960869773788E-5 | 1.1240237590983228E-5 |
 
-Alternatively, if the "--binary" flag is supplied, the only equivalent annualized rates will be output in the Double Array Binary File Format. If multiple probability models are supplied, individual files will be output with the probability model name appended. 
+Alternatively, if the "--binary" flag is supplied, the only equivalent annualized rates will be output in the [Double Array Binary File Format](Fault-System-Solution#double-array-binary-file). If multiple probability models are supplied, individual files will be output with the probability model name appended. 
