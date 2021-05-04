@@ -104,7 +104,7 @@ Aki-Richards definition -->
 </OpenSHA>
 ```
 
-Grid Sources XML file
+### Grid Sources XML file
 
 Some solutions will contain gridded seismicity magnitude frequency distributions. Here is an example XML file:
 
@@ -196,47 +196,54 @@ Then each array is written first with a 4-bit integer for the size of the array,
 
 Lets consider a simple example with 2 grid nodes where one associated MFD is null (note that actual grid source MFDs are discretized more finely):
 
-Node 1:
+**Node 1:**
 
 Unassociated:
-x 	y
-5.0	0.5
-5.5	0.1
-6.0	1e-2
-6.5	3e-5
-7.0	1e-8
-7.5	1e-11
+
+| x | y |
+| --- | --- |
+| 5.0 | 0.5
+| 5.5 | 0.1
+| 6.0 | 1e-2
+| 6.5 | 3e-5
+| 7.0 | 1e-8
+| 7.5 | 1e-11
 
 Associated sub seismogenic:
 
-null
+*null*
 
-Node 2:
+**Node 2:**
 
 Unassociated:
-x 	y
-5.0	0.4
-5.5	0.2
-6.0	2e-2
-6.5	3e-5
-7.0	2e-8
-7.5	1e-10
+
+| x | y |
+| --- | --- |
+| 5.0 | 0.4 |
+| 5.5 | 0.2 |
+| 6.0 | 2e-2 |
+| 6.5 | 3e-5 |
+| 7.0 | 2e-8 |
+| 7.5 | 1e-10 |
 
 Associated sub seismogenic:
-x 	y
-5.0	0.2
-5.5	0.1
-6.0	3e-2
-6.5	7e-5
-7.0	4e-8
-7.5	6e-11
+
+| x | y |
+| --- | --- |
+| 5.0 | 0.2 |
+| 5.5 | 0.1 |
+| 6.0 | 3e-2 |
+| 6.5 | 7e-5 |
+| 7.0 | 4e-8 |
+| 7.5 | 6e-11 |
 
 These would be written to the file as:
 
-5 6 5.0 5.5 6.0 6.5 7.0 7.5 6 0.5 0.1 1e-2 3e-5 1e-8 1e-11 0 6 0.4 0.2 2e-2 3e-5 2e-8 1e-10 6 0.2 0.1 3e-2 7e-5 4e-8 6e-11
+*5* *6* 5.0 5.5 6.0 6.5 7.0 7.5 *6* 0.5 0.1 1e-2 3e-5 1e-8 1e-11 *0* *6* 0.4 0.2 2e-2 3e-5 2e-8 1e-10 *6* 0.2 0.1 3e-2 7e-5 4e-8 6e-11
 
-In this example, the number of arrays ((2 * the number of grid nodes) + 1), 4-bit integer, is in red, each array's size (integer) in blue, x value array data (double values) are in cyan, y value array data (double values) for unassociated MFDs are in orange, and y value array data (double values) for associated sub seismogenic MFDs are in green.
-MFD Binary File
+In this example, the number of arrays ((2 * the number of grid nodes) + 1), 4-bit integer, is in *italics*, each array's size (integer) in **bold**, and array data in plain text. The first array data is for the x values, then the node 1 unassociated, then the node 2 unassociated, and finally the node 2 associated.
+
+### MFD Binary File
 
 Some mean (across multiple logic tree branches) solutions may contain Magnitude Frequency Distributions for each rupture. In this case, the rates.bin file will contain total rates and mags.bin will contain weighted average magnitudes. These MFDs can be used to more accurately represent the mean of multiple solutions instead of using the mean magnitude.
 
@@ -245,46 +252,53 @@ Additionally, solutions can optionally include subseismogenic magnitude frequenc
 They are written as a series of double arrays, with x values and y values separated into individual arrays. For example, consider these two functions:
 
 function 1:
-x 	y
-5.5	0.1
-5.75	0.3
-5.9	0.2
+
+| x | y |
+| --- | --- |
+| 5.5 | 0.1 |
+| 5.75 | 0.3 |
+| 5.9 | 0.2 |
 
 function 2:
-x 	y
-5.5	0.05
-5.75	0.33
-5.9	0.24
-6.21	0.1
+
+| x | y |
+| --- | --- |
+| 5.5 | 0.05 |
+| 5.75 | 0.33 |
+| 5.9 | 0.24 |
+| 6.21 | 0.1 |
 
 These would be written to the file as:
 
-4 3 5.5 5.75 5.9 3 0.1 0.3 0.2 4 5.5 5.75 5.9 6.21 4 0.05 0.33 0.24 0.1
+*4* **3** 5.5 5.75 5.9 **3** 0.1 0.3 0.2 **4** 5.5 5.75 5.9 6.21 **4** 0.05 0.33 0.24 0.1
 
-In this example, the number of arrays (2 * the number of functions, integer) is in red, each array's size (integer) in blue, x value array data (double values) are in cyan, and y value array data (double values) are in orange.
-Compound Fault System Solution Files
+In this example, the number of arrays (2 * the number of functions, integer) is in *italics*, each array's size (integer) in **bold**, and array data (both x and y value arrays, double values) are in plain text.
+
+### Compound Fault System Solution Files
 
 Compound Fault System Solution files are single zip files which contain all data for solutions for multiple UCERF3 Logic Tree Branches. This format takes advantage of the fact that many contain duplicate information, so that file is only written once. For example, rakes only depend on the Fault Model and Deformation Model (they are not, for example, dependent on the Spatial Seismicity Kernel). So one 'rakes.bin' file is stored for each combination of FM/DM, for example, "FM3_1_ZENGBB_rakes.bin'. The 'rates.bin' files, however, are unique to each logic tree branch and one is present for each branch. See the table below for a mapping the logic tree branch choices that each file type depends on.
-File Name 	Logic Tree Branch Levels
-close_sections.bin	FM
-cluster_rups.bin	FM
-cluster_sects.bin	FM
-fault_sections.xml	FM, DM
-info.txt	ALL
-mags.bin	FM, DM, Scale
-rakes.bin	FM, DM
-rates.bin	ALL
-rup_areas.bin	FM, DM
-rup_lengths.bin	FM
-rup_avg_slips.bin	FM, DM, Scale
-rup_sec_slip_type.txt	N/A
-rup_sections.bin	FM
-sect_areas.bin	FM, DM
-sect_slips.bin	ALL BUT Dsr
-sect_slips_std_dev.bin	ALL BUT Dsr
-inv_rup_set_metadata.xml	ALL
-inv_sol_metadata.xml	ALL
-grid_sources.xml	ALL old xml format
-grid_sources_reg.xml	NONE new binary format
-grid_sources.bin	ALL new binary format
-rup_mfds.bin	ALL 
+
+| File Name | Logic Tree Branch Levels |
+| --- | --- |
+| close_sections.bin | FM |
+| cluster_rups.bin | FM |
+| cluster_sects.bin | FM |
+| fault_sections.xml | FM, DM |
+| info.txt | ALL |
+| mags.bin | FM, DM, Scale |
+| rakes.bin | FM, DM |
+| rates.bin | ALL |
+| rup_areas.bin | FM, DM |
+| rup_lengths.bin | FM |
+| rup_avg_slips.bin | FM, DM, Scale |
+| rup_sec_slip_type.txt | N/A |
+| rup_sections.bin | FM |
+| sect_areas.bin | FM, DM |
+| sect_slips.bin | ALL BUT Dsr |
+| sect_slips_std_dev.bin | ALL BUT Dsr |
+| inv_rup_set_metadata.xml | ALL |
+| inv_sol_metadata.xml | ALL |
+| grid_sources.xml | ALL (old xml format) |
+| grid_sources_reg.xml | NONE (new binary format) |
+| grid_sources.bin | ALL (new binary format) |
+| rup_mfds.bin | ALL |
